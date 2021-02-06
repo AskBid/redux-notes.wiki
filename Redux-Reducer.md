@@ -31,7 +31,7 @@ Reducer is a [pure function](https://github.com/learn-co-curriculum/redux-flow#r
 ### Reducers Examples
 
 ```js
-export function manageFriends( state={numberOfPresents:0}, action){
+export function manageFriends(state={friends:[]} , action){
 	switch(action.type) {
 		case 'ADD_FRIEND':
 			return {...state, friends: [...state.friends, action.friend]};
