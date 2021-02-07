@@ -51,3 +51,92 @@ export function managePresents(state={numberOfPresents:0}, action){
 	}
 }
 ```
+
+### Dispatch and Render
+Currently our reducer functions are not updating the state and not rendering it. For that to happen we can implement code as in the example here. Each time we call `dispatch` we also call `render`, each change of state will render.
+```js
+let state;
+
+function changeState(state={count: 0}, action){
+    switch (action.type) {
+      case 'INCREASE_COUNT':
+        return {count: state.count + 1}
+      default:
+        return state;
+    }
+  }
+
+function render(){
+    document.body.textContent = state.count
+}
+
+function dispatch(action){
+  state = changeState(state, action)
+  render()
+}
+
+dispatch({ type: '@@INIT' })
+// this is jsut to render something when the page just loaded, otherwise would be empty
+// @@INIT is just an aribitrary string to trigger `default` in `switch()`
+```
+Essentially, we take advantage of our state starting off as undefined, and never being undefined again. This means the reducer's default argument can be used to set up the initial state and never be used again.
+
+<br>
+
+To avoid `state` to be a global variable and so that every piece of code that would be common to any JavaScript application we can use the following pattern that is wrapped inside of the `createStore` function. Any code that is particular to our application is outside that function.
+```js
+function createStore(reducer) {
+  let state;
+
+  function dispatch(action) {
+    state = reducer(state, action);
+    render();
+  }
+
+  function getState() {
+    return state;
+  };
+
+  return {
+    dispatch,
+    getState
+  };
+};
+
+function reducer(state = { count: 0 }, action) {
+  switch (action.type) {
+    case 'INCREASE_COUNT':
+      return { count: state.count + 1 };
+
+    default:
+      return state;
+  }
+}
+
+
+function render() {
+  let container = document.getElementById('container');
+  container.textContent = store.getState().count;
+};
+
+let store = createStore(reducer) // createStore takes the reducer as an argument
+store.dispatch({ type: '@@INIT' });
+let button = document.getElementById('button');
+
+button.addEventListener('click', () => {
+  store.dispatch({ type: 'INCREASE_COUNT' });
+});
+```
+What's particular to a specific application?
+
+- How the DOM is updated in our render function
+- What events trigger a dispatch method
+- How our state should change in response to different actions being dispatched.
+
+These are all implemented outside of our createStore function. 
+
+What is generic to each application following this pattern?
+
+- That a call to dispatch should call a reducer, reassign the state, and render a change.
+This is implemented inside the createStore function.
+
