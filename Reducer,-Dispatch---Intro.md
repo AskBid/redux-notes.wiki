@@ -83,7 +83,9 @@ Essentially, we take advantage of our state starting off as undefined, and never
 
 <br>
 
+### [Refactored to Commonize for any JavaScript](https://github.com/AskBid/redux-create-store-online-web-sp-000)
 To avoid `state` to be a global variable and so that every piece of code that would be common to any JavaScript application we can use the following pattern that is wrapped inside of the `createStore` function. Any code that is particular to our application is outside that function.
+
 ```js
 function createStore(reducer) {
   let state;
