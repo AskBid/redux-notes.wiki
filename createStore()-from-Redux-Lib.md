@@ -1,3 +1,8 @@
+- [`connect()`]()
+- [`mapStateToProps`]()
+- [`mapDispatchToProps`]()
+
+
 From now on, we will import our `createStore()` method from the official Redux library. Because is code that is common for any app.
 to install Redux into a React application, you need to install two packages, `redux` and `react-redux`:
 ```
@@ -119,7 +124,8 @@ export default connect( state => ({ items: state.items }) )(App);
 
 <br>
 
-#### `mapDispatchToProps`
+> #### [`mapDispatchToProps`](https://github.com/AskBid/map-dispatch-to-props-readme-online-web-sp-000)
+
 `mapDispatchToProps()` is used to avoid the component accessing `store` to dispatch action from. 
 e.g.:
 ```js
@@ -151,6 +157,21 @@ export default connect(mapStateToProps, mapDispatchToProps)(App);
 ```
 `connect()` accepts a function for the second argument. This time, again, when `connect()` executes, it calls the second function passed in. However, instead of passing `state` in, it passes in the `dispatch` function.
 
+If we pass in an object instead of `mapDispatchToProps()` `connect()` handles it to the `dispacth()`. The object just needs to contain key/value pairs for each action creator we want to become props.
+
+```js
+  handleOnClick = event => {
+    this.props.addItem()
+  }
+
+...
+
+export default connect(mapStateToProps, { addItem })(App);
+```
+
+##### default behaviour
+if you don't put a second argument to `connect()`, you still have `this.props.dispatch()` available to us in App. 
+If you would rather write `this.props.dispatch({ type: 'INCREASE_COUNT' })` in App, or pass dispatch down to children.
 
 <br>
 
