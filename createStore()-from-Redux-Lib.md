@@ -89,7 +89,9 @@ export default connect(mapStateToProps, mapDispatchToProps)(App);
 
 ### `connect()`
 Using the `<Provider>` component provided by the React Redux library, we gave our components the ability to be connected to the store. However, we don't want every component re-rendering in response to every change in the state. So the React Redux library requires us to specify which changes to the store's state should prompt a re-render of the application. We will specify this with the `connect()` function.
-#### [`mapStateToProps`](https://github.com/AskBid/map-state-to-props-readme-online-web-sp-000)
+
+> #### [`mapStateToProps`](https://github.com/AskBid/map-state-to-props-readme-online-web-sp-000)
+what `mapStateToProps()` does is clear from its name, it maps the properties of state into props for the component.
 ```js
 const mapStateToProps = (state) => {
   return { items: state.items };
@@ -97,11 +99,60 @@ const mapStateToProps = (state) => {
 
 export default connect(mapStateToProps)(App);
 ```
-(1) `connect` function listens to every change in the `store`.
-(2) `mapStateToProps` filters out the changes relevant to the specific component.
-(3) `(App)` provide changes to that component (App).
+1. `connect` function listens to every change in the `store`.
+1. `mapStateToProps` filters out the changes relevant to the specific component.
+1. `(App)` provide changes to that component (App).
+
 this entire `connect(mapStateToProps)(App)` method returns a new component that's why we `export` it.
 The component that will be exported looks like the App component we wrote, but now it also receives the correct data.
+
+> the `mapStateToProps()` method is executed with each change to the store's state.
+
+> we can call `mapStateToProps()` whatever we want.
+> Infact whatever function we pass to the `connect()` will be called each time the state changes, and the first argument to that function will be the state of the store.
+> We can even shorten mapStateToProps() down to an anonymous arrow function and pass it directly into connect():
+```js
+export default connect( state => ({ items: state.items }) )(App);
+```
+
+[example](https://github.com/AskBid/map-state-to-props-lab-online-web-sp-000/tree/solution/src)
+
+<br>
+
+#### `mapDispatchToProps`
+`mapDispatchToProps()` is used to avoid the component accessing `store` to dispatch action from. 
+e.g.:
+```js
+handleOnClick(){
+  this.props.store.dispatch(addItem())
+}
+```
+To keep the component independent from Redux we use `mapDispatchToProps()` together with `connect()`
+```js
+  handleOnClick = event => {
+    this.props.addItem() // Code change: this.props.store.dispatch is no longer being called
+  }
+
+...
+
+// Code change: this new function takes in dispatch as an argument
+// It then returns an object that contains a function as a value!
+// Notice above in handleOnClick() that this function, addItem(),
+// is what is called, NOT the addItem action creator itself.
+const mapDispatchToProps = dispatch => {
+  return {
+    addItem: () => {
+      dispatch(addItem())
+    }
+  };
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(App);
+```
+`connect()` accepts a function for the second argument. This time, again, when `connect()` executes, it calls the second function passed in. However, instead of passing `state` in, it passes in the `dispatch` function.
+
+
+<br>
 
 ### [Redux DevTools](https://github.com/zalmoxisus/redux-devtools-extension)
 
