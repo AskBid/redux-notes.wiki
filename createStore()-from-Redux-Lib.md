@@ -123,7 +123,7 @@ The component that will be exported looks like the App component we wrote, but n
 export default connect( state => ({ items: state.items }) )(App);
 ```
 
-[example](https://github.com/AskBid/map-state-to-props-lab-online-web-sp-000/tree/solution/src)
+- [Example](https://github.com/AskBid/map-state-to-props-lab-online-web-sp-000/tree/solution/src)
 
 <br>
 
@@ -175,6 +175,9 @@ export default connect(mapStateToProps, { addItem })(App);
 ##### default behaviour
 if you don't put a second argument to `connect()`, you still have `this.props.dispatch()` available to us in App. 
 If you would rather write `this.props.dispatch({ type: 'INCREASE_COUNT' })` in App, or pass dispatch down to children.
+
+
+- [Full Example](https://github.com/learn-co-students/map-dispatch-to-props-lab-online-web-sp-000/tree/solution/src)
 
 <br>
 
