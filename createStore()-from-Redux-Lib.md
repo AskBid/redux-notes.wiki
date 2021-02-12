@@ -1,6 +1,7 @@
 - [`createStore()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#createStore)
 - [`connect()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#connect)
 - [`mapStateToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapstatetoprops)
+- [Action Creators](https://github.com/learn-co-curriculum/redux-action-creators)
 - [`mapDispatchToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapdispatchtoprops)
 - [Redux DevTools](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#redux-devtools)
 
