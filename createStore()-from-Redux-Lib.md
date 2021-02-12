@@ -1,8 +1,10 @@
-- [`connect()`]()
-- [`mapStateToProps`]()
-- [`mapDispatchToProps`]()
+- [`createStore()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#createStore)
+- [`connect()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#connect)
+- [`mapStateToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapstatetoprops)
+- [`mapDispatchToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapdispatchtoprops)
+- [Redux DevTools](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#redux-devtools)
 
-
+### `createStore()`
 From now on, we will import our `createStore()` method from the official Redux library. Because is code that is common for any app.
 to install Redux into a React application, you need to install two packages, `redux` and `react-redux`:
 ```
