@@ -173,6 +173,11 @@ If we pass in an object instead of `mapDispatchToProps()` `connect()` handles it
 export default connect(mapStateToProps, { addItem })(App);
 ```
 
+if there is no `mapStateToProps`
+```js
+export default connect(null, mapDispatchToProps)(CreateTodo);
+```
+
 ##### default behaviour
 if you don't put a second argument to `connect()`, you still have `this.props.dispatch()` available to us in App. 
 If you would rather write `this.props.dispatch({ type: 'INCREASE_COUNT' })` in App, or pass dispatch down to children.
