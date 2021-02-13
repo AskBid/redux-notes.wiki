@@ -182,7 +182,7 @@ If you would rather write `this.props.dispatch({ type: 'INCREASE_COUNT' })` in A
 
 <br>
 
-### `combineReducers()`
+### [`combineReducers()`](https://github.com/AskBid/combine-reducers-online-web-sp-000)
 
 The `combineReducers()` function allows us to write two or more separate reducers, then pass each reducer to the `combineReducers()` function to produce a unique reducer to pass to `store`.
 
@@ -225,6 +225,49 @@ function authorsReducer(state = [], action) {
       return state;
   }
 }
+```
+We can dispatch actions the same way we always did.
+
+If you want to have more than one reducer respond to the same action, you can.
+```js
+function booksReducer(state = [], action) {
+  let idx;
+  switch (action.type) {
+    case "ADD_BOOK":
+      return [...state, action.book];
+...
+```
+```js
+import uuid from "uuid";
+
+function authorsReducer(state = [], action) {
+...
+    case "ADD_BOOK":
+      let existingAuthor = state.filter(
+        author => author.authorName === action.book.authorName
+      );
+      if (existingAuthor.length > 0) {
+        return state;
+      } else {
+        return [...state, { authorName: action.book.authorName, id: uuid() }];
+      }
+...
+```
+> **Note:** We're using a useful package, `uuid`, to handle unique ID generation.
+
+is common to separate each reducer into its own file. You could then either import each reducer into a new file, something like `reducers/rootReducer.js`, where `combineReducer` is called. Or you could include `combineReducer` in your `src/index.js` file. For example:
+
+```js
+import authorsReducer from './reducers/authorsReducer';
+import booksReducer from './reducers/booksReducer';
+
+const rootReducer = combineReducers({
+  books: booksReducer,
+  authors: authorsReducer
+})
+
+const store = createStore(rootReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__())
+...
 ```
 
 <br>
