@@ -1,8 +1,9 @@
 - [`createStore()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#createStore)
 - [`connect()`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#connect)
-- [`mapStateToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapstatetoprops)
-- [Action Creators](https://github.com/learn-co-curriculum/redux-action-creators)
-- [`mapDispatchToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapdispatchtoprops)
+> - [`mapStateToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapstatetoprops)
+> - [Action Creators](https://github.com/learn-co-curriculum/redux-action-creators)
+> - [`mapDispatchToProps`](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#mapdispatchtoprops)
+- [`combineReducers()`]()
 - [Redux DevTools](https://github.com/AskBid/redux-notes/wiki/createStore()-from-Redux-Lib#redux-devtools)
 
 ### `createStore()`
@@ -178,6 +179,53 @@ If you would rather write `this.props.dispatch({ type: 'INCREASE_COUNT' })` in A
 
 
 - [Full Example](https://github.com/learn-co-students/map-dispatch-to-props-lab-online-web-sp-000/tree/solution/src)
+
+<br>
+
+### `combineReducers()`
+
+The `combineReducers()` function allows us to write two or more separate reducers, then pass each reducer to the `combineReducers()` function to produce a unique reducer to pass to `store`.
+
+```js
+import { combineReducers } from "redux";
+
+const rootReducer = combineReducers({
+  authors: authorsReducer,
+  books: booksReducer
+});
+
+export default rootReducer;
+
+function booksReducer(state = [], action) {
+  let idx;
+  switch (action.type) {
+    case "ADD_BOOK":
+      return [...state, action.book];
+
+    case "REMOVE_BOOK":
+      idx = state.findIndex(book => book.id  === action.id)
+      return [...state.slice(0, idx), ...state.slice(idx + 1)];
+
+    default:
+      return state;
+  }
+}
+
+function authorsReducer(state = [], action) {
+  let idx;
+  switch (action.type) {
+    case "ADD_AUTHOR":
+      return [...state, action.author];
+
+    case "REMOVE_AUTHOR":
+      idx = state.findIndex(author => author.id  === action.id)
+      return [...state.slice(0, idx), ...state.slice(idx + 1)];
+
+    default:
+      return state;
+  }
+}
+```
 
 <br>
 
