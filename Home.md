@@ -7,7 +7,7 @@ To change our application state, we need create an action that holds information
 
 <br>
 
-To **Access** state and make it available for components to connect to, we provide access by wrapping the component tree `<Router> componenet </Router>`. This gives us access to Redux functions that allow us to grab state and map it the props being given to a component. Components can then read these props as they were receiving them from a parent component as normal.
+To **Access** state and make it available for components to connect to, we provide access by wrapping the component tree `<Provider> componenet </Provider>`. This gives us access to Redux functions that allow us to grab state and map it the props being given to a component. Components can then read these props as they were receiving them from a parent component as normal.
 In Redux all interactions are structured the same way. Every component we allow can get and update state data regardless of the position of components in a tree. No matter if cousin, sibling or children or ...
 
 <br>
