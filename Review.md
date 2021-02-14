@@ -9,7 +9,7 @@ This is only a suggested pattern. Deciding whether or not something should be a 
 
 It also means we don't need to re-render all the components in between the presentational leaf component that is due to be rendered and the intermediate components that simply pass down the state via props from the container component.
 
-### [React Form and Arrow Func instead of Class Func](https://github.com/learn-co-curriculum/redux-forms-codealong-online-web-sp-000)
+### [React Form and Arrow Func instead of Class Func](https://github.com/learn-co-students/redux-forms-codealong-online-web-sp-000)
 ```js
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
@@ -61,7 +61,7 @@ export default connect(
 )(CreateTodo);
 ```
 
-or simpler [alternative](https://github.com/learn-co-curriculum/redux-forms-codealong-online-web-sp-000#alternate-export-statement)
+or simpler [alternative](https://github.com/learn-co-students/redux-forms-codealong-online-web-sp-000#alternate-export-statement)
 
 ```js
 // ./src/reducers/manageTodo.js
