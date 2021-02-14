@@ -20,7 +20,7 @@ function changeState(state, action){
 }
 ```
 
-Because it is combining two pieces of information (state and action), reducing this combination into one value, we'll say that it reduces the two into one updated state. For this reason, we call this function a reducer.
+> Because it is combining two pieces of information (state and action), reducing this combination into one value, we'll say that it reduces the two into one updated state. For this reason, we call this function a reducer.
 ```
 Action -> Reducer -> Updated State
 ```
