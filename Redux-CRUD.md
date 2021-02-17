@@ -1,0 +1,3 @@
+- [Exercise 1 - Cooking w/Redux](https://github.com/learn-co-students/quote-maker-react-lab-online-web-sp-000/tree/solution/src)
+- [Exercise 2 - Form bands](https://github.com/AskBid/building-forms-lab-online-web-sp-000/tree/solution/src)
+- [Exercise 3 - Delete](https://github.com/AskBid/redux-delete-codealong-online-web-sp-000)
