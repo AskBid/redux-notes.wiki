@@ -1,5 +1,6 @@
-
-
+- [Reducers Examples](https://github.com/AskBid/redux-notes/wiki/Reducer,-Dispatch---Pattern-Intro#reducers-examples)
+- [Dispatch and Render](https://github.com/AskBid/redux-notes/wiki/Reducer,-Dispatch---Pattern-Intro#dispatch-and-render)
+- [Refactored to Commonize for any JavaScript](https://github.com/AskBid/redux-notes/wiki/Reducer,-Dispatch---Pattern-Intro#refactored-to-commonize-for-any-javascript)
 
 ### Intro
 
