@@ -15,3 +15,4 @@
 - Review
 > - [Not always better to use redux - State vs Store](https://github.com/AskBid/redux-notes/wiki/Review#not-always-better-to-use-redux---state-vs-store)
 > - [React Form and Arrow Func instead of Class Func](https://github.com/AskBid/redux-notes/wiki/Review#react-form-and-arrow-func-instead-of-class-func)
+- [Thunk](https://github.com/AskBid/redux-notes/wiki/Thunk)
